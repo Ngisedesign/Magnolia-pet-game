@@ -1,0 +1,137 @@
+.activity-screen {
+  min-height: 100vh;
+  padding: 20px;
+  transition: background 0.5s ease;
+}
+
+.activity-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.progress-indicator {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.activity-title {
+  font-size: 2rem;
+  color: #333;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.activity-icon {
+  font-size: 2.5rem;
+}
+
+.activity-description {
+  color: #666;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.progress-bar-container {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  height: 12px;
+  margin: 20px auto;
+  max-width: 400px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff7eb3 0%, #ff758c 100%);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.pets-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 10px;
+}
+
+.complete-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 0.3s ease;
+  z-index: 100;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.complete-message {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 400px;
+  margin: 20px;
+  animation: bounce-in 0.5s ease;
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.complete-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.complete-message h2 {
+  color: #333;
+  margin: 0 0 10px 0;
+  font-size: 1.8rem;
+}
+
+.complete-message p {
+  color: #666;
+  margin: 0 0 25px 0;
+}
+
+.next-button {
+  background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.next-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 117, 140, 0.4);
+}
+
+.next-button:active {
+  transform: translateY(0);
+}
