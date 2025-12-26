@@ -6,17 +6,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   padding: 20px;
 }
 
-.stars-background {
+.day-complete.nightmare {
+  background: linear-gradient(180deg, #1a1a1a 0%, #2d1f3d 50%, #1a1a2e 100%);
+}
+
+/* Background decorations */
+.dream-background {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   pointer-events: none;
+  z-index: 1;
 }
 
 .star {
@@ -25,17 +30,44 @@
   animation: twinkle 2s infinite;
 }
 
+.star.good {
+  animation: twinkle 2s infinite;
+}
+
+.star.mixed {
+  animation: twinkle 3s infinite;
+  opacity: 0.7;
+}
+
 @keyframes twinkle {
   0%, 100% { opacity: 0.3; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.2); }
 }
 
+.cloud {
+  position: absolute;
+  font-size: 2rem;
+  animation: drift 8s infinite ease-in-out;
+  opacity: 0.4;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+/* Moon */
 .moon {
   position: absolute;
-  top: 30px;
-  right: 40px;
-  font-size: 5rem;
+  top: 20px;
+  right: 30px;
+  font-size: 4rem;
+  z-index: 2;
   animation: float 4s ease-in-out infinite;
+}
+
+.moon.sad {
+  filter: grayscale(0.5);
 }
 
 @keyframes float {
@@ -43,12 +75,24 @@
   50% { transform: translateY(-10px); }
 }
 
+/* Title */
+.dream-title {
+  color: white;
+  font-size: 2rem;
+  margin: 60px 0 30px;
+  text-align: center;
+  z-index: 10;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Sleeping pets */
 .sleeping-pets {
   display: flex;
-  gap: 30px;
+  gap: 25px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-bottom: 40px;
+  z-index: 10;
+  margin-bottom: 30px;
 }
 
 .sleeping-pet {
@@ -56,116 +100,202 @@
   animation: gentle-rock 3s ease-in-out infinite;
 }
 
+.sleeping-pet.bad {
+  animation: restless 2s ease-in-out infinite;
+}
+
 @keyframes gentle-rock {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }
 }
 
-.pet-in-bed {
-  position: relative;
-  z-index: 1;
+@keyframes restless {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  25% { transform: rotate(1deg) translateY(-3px); }
+  50% { transform: rotate(-1deg) translateY(0); }
+  75% { transform: rotate(2deg) translateY(-2px); }
 }
 
-.blanket {
+/* Dream bubble */
+.dream-bubble {
   position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 140px;
-  height: 60px;
-  background: linear-gradient(135deg, #e8d5b7 0%, #d4b896 100%);
-  border-radius: 20px 20px 30px 30px;
-  z-index: 2;
+  top: -50px;
+  right: -20px;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 15px;
+  z-index: 15;
+  animation: bubble-float 3s ease-in-out infinite;
 }
 
-.blanket::before {
+.dream-bubble::after {
   content: '';
   position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  height: 3px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 2px;
+  bottom: -8px;
+  left: 20px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid white;
 }
 
-.zzz {
+.dream-bubble.bad {
+  background: #FFCDD2;
+}
+
+.dream-bubble.bad::after {
+  border-top-color: #FFCDD2;
+}
+
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.05); }
+}
+
+.dream-content {
+  font-size: 1.2rem;
+}
+
+/* Sleep indicator (zzz or !!?) */
+.sleep-indicator {
   position: absolute;
   top: -20px;
-  right: -10px;
-  z-index: 3;
+  left: -10px;
+  z-index: 15;
 }
 
-.zzz span {
+.sleep-indicator span {
   display: block;
-  color: #a8d8ea;
   font-weight: bold;
   animation: zzz-float 2s ease-in-out infinite;
 }
 
-.zzz span:nth-child(1) {
-  font-size: 1rem;
+.sleep-indicator.good span {
+  color: #a8d8ea;
+}
+
+.sleep-indicator.bad span {
+  color: #FF6B6B;
+}
+
+.sleep-indicator span:nth-child(1) {
+  font-size: 0.9rem;
   animation-delay: 0s;
 }
 
-.zzz span:nth-child(2) {
-  font-size: 1.3rem;
-  margin-left: 10px;
+.sleep-indicator span:nth-child(2) {
+  font-size: 1.2rem;
+  margin-left: 8px;
   animation-delay: 0.3s;
 }
 
-.zzz span:nth-child(3) {
-  font-size: 1.6rem;
-  margin-left: 20px;
+.sleep-indicator span:nth-child(3) {
+  font-size: 1.5rem;
+  margin-left: 16px;
   animation-delay: 0.6s;
 }
 
 @keyframes zzz-float {
   0%, 100% { opacity: 0.5; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-10px); }
+  50% { opacity: 1; transform: translateY(-8px); }
+}
+
+/* Pet in bed */
+.pet-in-bed {
+  position: relative;
+  z-index: 10;
+  width: 120px;
+  height: 120px;
+}
+
+.pet-in-bed svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Blanket */
+.blanket {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 50px;
+  background: linear-gradient(135deg, #e8d5b7 0%, #d4b896 100%);
+  border-radius: 15px 15px 25px 25px;
+  z-index: 12;
+}
+
+.blanket.bad {
+  background: linear-gradient(135deg, #BCAAA4 0%, #8D6E63 100%);
+}
+
+.blanket::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+/* Pet bed info */
+.pet-bed-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 10px;
 }
 
 .pet-name-tag {
-  text-align: center;
   color: #a8d8ea;
+  font-weight: 700;
   font-size: 1rem;
-  margin-top: 10px;
-  font-weight: bold;
 }
 
+.happiness-indicator {
+  font-size: 1rem;
+}
+
+.happiness-value {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+/* Message */
 .day-complete-message {
   text-align: center;
   z-index: 10;
-}
-
-.day-complete-message h1 {
-  color: #fff;
-  font-size: 2.5rem;
-  margin: 0 0 15px 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px 35px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
 }
 
 .day-complete-message p {
   color: #a8d8ea;
-  font-size: 1.2rem;
-  margin: 0 0 30px 0;
+  font-size: 1.1rem;
+  margin: 0 0 20px;
+  line-height: 1.6;
 }
 
 .new-day-button {
   background: linear-gradient(135deg, #ffd93d 0%, #ffb347 100%);
   color: #333;
   border: none;
-  padding: 18px 40px;
-  font-size: 1.2rem;
+  padding: 15px 35px;
+  font-size: 1.1rem;
   font-weight: bold;
-  border-radius: 40px;
+  border-radius: 30px;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .new-day-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(255, 217, 61, 0.4);
+  box-shadow: 0 8px 25px rgba(255, 217, 61, 0.4);
 }
 
 .new-day-button:active {

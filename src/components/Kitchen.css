@@ -1,0 +1,397 @@
+.kitchen {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF8E1 0%, #FFECB3 100%);
+}
+
+.kitchen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.kitchen-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.back-button {
+  background: none;
+  border: 2px solid #666;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background: #666;
+  color: white;
+}
+
+.ingredient-count {
+  background: #E8F5E9;
+  padding: 8px 15px;
+  border-radius: 15px;
+  font-weight: 600;
+  color: #2E7D32;
+}
+
+/* Notification */
+.kitchen-notification {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  z-index: 100;
+  animation: pop-in 0.3s ease;
+}
+
+.kitchen-notification.perfect,
+.kitchen-notification.love {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #5D4037;
+}
+
+.kitchen-notification.good,
+.kitchen-notification.like {
+  background: #C8E6C9;
+  color: #2E7D32;
+}
+
+.kitchen-notification.burnt,
+.kitchen-notification.dislike {
+  background: #FFCDD2;
+  color: #C62828;
+}
+
+.kitchen-notification.neutral {
+  background: #E0E0E0;
+  color: #424242;
+}
+
+@keyframes pop-in {
+  0% { transform: translateX(-50%) scale(0.8); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Tabs */
+.kitchen-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.tab {
+  padding: 12px 25px;
+  border: none;
+  background: white;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: #FFE082;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #FF7EB3, #FF758C);
+  color: white;
+}
+
+/* Content */
+.kitchen-content {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.kitchen-content h2 {
+  margin: 0 0 20px;
+  color: #333;
+}
+
+/* Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.recipe-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 3px solid transparent;
+}
+
+.recipe-card.available {
+  border-color: #81C784;
+}
+
+.recipe-card.available:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(129, 199, 132, 0.3);
+}
+
+.recipe-card.unavailable {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.recipe-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.recipe-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+  display: block;
+}
+
+.recipe-desc {
+  font-size: 0.85rem;
+  color: #888;
+  display: block;
+  margin: 5px 0 10px;
+}
+
+.recipe-ingredients {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.ingredient-need {
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.ingredient-need.have {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.ingredient-need.need {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.recipe-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.recipe-status.ready {
+  color: #4CAF50;
+}
+
+.recipe-status.missing {
+  color: #E57373;
+}
+
+/* Cooked Food Grid */
+.empty-message {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+}
+
+.feed-hint {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.cooked-food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.cooked-food-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 3px solid transparent;
+}
+
+.cooked-food-card:hover {
+  border-color: #FF7EB3;
+}
+
+.cooked-food-card.selected {
+  border-color: #FF7EB3;
+  background: #FFF0F5;
+}
+
+.food-emoji {
+  font-size: 2.5rem;
+  display: block;
+}
+
+.food-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: block;
+  margin: 5px 0;
+}
+
+.food-quality {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.food-quality.perfect {
+  color: #FFD700;
+}
+
+.food-quality.good {
+  color: #4CAF50;
+}
+
+.food-quality.burnt {
+  color: #9E9E9E;
+}
+
+/* Pet Selection */
+.pet-selection {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.pet-selection h3 {
+  margin: 0 0 15px;
+}
+
+.pet-choices {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.pet-feed-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 15px 20px;
+  background: white;
+  border: 2px solid #E0E0E0;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pet-feed-btn:hover {
+  border-color: #FF7EB3;
+  background: #FFF0F5;
+}
+
+.pet-avatar-small {
+  width: 60px;
+  height: 60px;
+}
+
+.pet-avatar-small svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pet-name {
+  font-weight: 700;
+}
+
+.pet-hint {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.cancel-feed-btn {
+  background: #E0E0E0;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+}
+
+.cancel-feed-btn:hover {
+  background: #BDBDBD;
+}
+
+/* Pantry Grid */
+.pantry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pantry-item {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.pantry-item.empty {
+  opacity: 0.5;
+}
+
+.pantry-item.have {
+  border: 2px solid #81C784;
+}
+
+.pantry-emoji {
+  font-size: 2rem;
+  display: block;
+}
+
+.pantry-name {
+  font-size: 0.8rem;
+  color: #666;
+  display: block;
+  margin: 5px 0;
+}
+
+.pantry-count {
+  font-weight: 700;
+  color: #333;
+}
+
+.pantry-hint {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+}

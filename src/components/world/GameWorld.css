@@ -1,0 +1,73 @@
+.game-world {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: #87CEEB;
+}
+
+.world-viewport {
+  position: absolute;
+  top: 80px; /* Below HUD */
+  left: 0;
+  /* Use will-change for GPU acceleration */
+  will-change: transform;
+  /* Prevent sub-pixel rendering jitter */
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Disable smooth scrolling that can cause jitter */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.world-notification {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #4CAF50, #81C784);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  z-index: 1000;
+  animation: pop-in 0.3s ease, float 1s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% { transform: translateX(-50%) scale(0); }
+  50% { transform: translateX(-50%) scale(1.2); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.controls-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 20px;
+  border-radius: 20px;
+  z-index: 500;
+}
+
+.controls-hint span {
+  color: white;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.controls-hint span::before {
+  content: '⌨️';
+}

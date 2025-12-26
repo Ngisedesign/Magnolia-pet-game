@@ -50,6 +50,8 @@ export default function GameScene() {
     currentActivityIndex,
     nextActivity,
     totalActivities,
+    goToLocation,
+    coins,
   } = useGame();
 
   const [selectedTool, setSelectedTool] = useState(null);
@@ -149,14 +151,22 @@ export default function GameScene() {
     <div className="game-scene">
       {/* Progress header */}
       <div className="scene-header">
-        <div className="activity-progress">
-          Step {currentActivityIndex + 1} of {totalActivities}
+        <button className="back-btn" onClick={() => goToLocation('world')}>
+          ← Home
+        </button>
+        <div className="header-center">
+          <div className="activity-progress">
+            Step {currentActivityIndex + 1} of {totalActivities}
+          </div>
+          <h1 className="activity-title">
+            <span className="activity-icon">{currentActivity.icon}</span>
+            {currentActivity.name}
+          </h1>
+          <p className="activity-instruction">{currentActivity.description}</p>
         </div>
-        <h1 className="activity-title">
-          <span className="activity-icon">{currentActivity.icon}</span>
-          {currentActivity.name}
-        </h1>
-        <p className="activity-instruction">{currentActivity.description}</p>
+        <div className="coins-display">
+          🪙 {coins}
+        </div>
       </div>
 
       {/* Scene with background and pets */}

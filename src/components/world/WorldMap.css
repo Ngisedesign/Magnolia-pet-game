@@ -1,0 +1,27 @@
+.world-map {
+  position: relative;
+  /* Prevent sub-pixel jitter */
+  transform: translateZ(0);
+  will-change: contents;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Crisp rendering */
+  shape-rendering: crispEdges;
+}
+
+.flutter {
+  animation: flutter 3s ease-in-out infinite;
+}
+
+@keyframes flutter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -5px); }
+  50% { transform: translate(0, -10px); }
+  75% { transform: translate(-10px, -5px); }
+}

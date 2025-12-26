@@ -1,0 +1,244 @@
+.cooking-minigame-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.cooking-minigame {
+  background: white;
+  border-radius: 25px;
+  padding: 30px 40px;
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  animation: pop-in 0.3s ease;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cooking-recipe-info {
+  margin-bottom: 25px;
+}
+
+.cooking-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: sizzle 0.5s ease-in-out infinite;
+}
+
+@keyframes sizzle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.cooking-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Ready Phase */
+.cooking-ready p {
+  color: #666;
+  margin: 10px 0;
+}
+
+.cooking-hint {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.start-cooking-btn {
+  background: linear-gradient(135deg, #FF7EB3, #FF758C);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 20px 10px 10px;
+  transition: all 0.2s;
+}
+
+.start-cooking-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(255, 117, 140, 0.4);
+}
+
+.cancel-cooking-btn {
+  background: #E0E0E0;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+  margin-top: 10px;
+}
+
+.cancel-cooking-btn:hover {
+  background: #BDBDBD;
+}
+
+/* Cooking Active Phase */
+.cooking-active {
+  padding: 20px 0;
+}
+
+.timing-bar-container {
+  margin: 20px 0;
+}
+
+.timing-bar {
+  position: relative;
+  width: 300px;
+  height: 50px;
+  margin: 0 auto;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 3px solid #333;
+}
+
+.zone {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.burnt-zone {
+  background: #FFCDD2;
+}
+
+.good-zone {
+  background: #FFF9C4;
+}
+
+.perfect-zone {
+  background: #C8E6C9;
+}
+
+.timing-indicator {
+  position: absolute;
+  top: 5px;
+  width: 10px;
+  height: 40px;
+  background: #333;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  transition: none;
+}
+
+.press-hint {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #FF7EB3;
+  margin: 15px 0;
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.attempts-display {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 2rem;
+}
+
+.attempt-dot {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F5F5F5;
+  transition: all 0.3s;
+}
+
+.attempt-dot.perfect {
+  background: #C8E6C9;
+  animation: pop 0.3s ease;
+}
+
+.attempt-dot.good {
+  background: #FFF9C4;
+  animation: pop 0.3s ease;
+}
+
+.attempt-dot.burnt {
+  background: #FFCDD2;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Done Phase */
+.cooking-done {
+  padding: 20px 0;
+}
+
+.result-display {
+  margin-bottom: 20px;
+}
+
+.result-emoji {
+  font-size: 5rem;
+  display: block;
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.result-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+  margin-top: 10px;
+}
+
+.attempts-final {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 2rem;
+}
+
+.attempt-result {
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.attempt-result.perfect {
+  background: #C8E6C9;
+}
+
+.attempt-result.good {
+  background: #FFF9C4;
+}
+
+.attempt-result.burnt {
+  background: #FFCDD2;
+}
